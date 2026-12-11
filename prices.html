@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Услуги и цены — svanovskiy</title>
+  <meta name="description" content="Цены на фотосъёмку, видеосъёмку и ведение соцсетей.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Climate+Crisis&family=Geologica:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="inner-page prices-page">
+<div class="page">
+  <div class="strip"></div>
+  <header class="mobile-home-header" aria-label="Шапка сайта">
+    <a class="mobile-home-brand glass" href="index.html" aria-label="Svanovskiy — главная">svanovskiy</a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-home-menu">
+      <span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="mobile-menu-bubbles" aria-hidden="true"></span>
+    </button>
+    <nav class="mobile-home-menu" id="mobile-home-menu" aria-label="Основная навигация" hidden>
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="prices.html">Услуги и цены</a>
+      <a class="mobile-menu-contact" href="#mobile-contacts">Контакты <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <header class="top">
+    <a class="logo glass edge-r" href="index.html">svanovskiy<span class="cap"></span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="prices.html">Услуги и цены</a>
+      <a class="nav-cta btn glass" href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="mobile-prices-main">
+      <h1 class="mobile-projects-title">Услуги и цены</h1>
+      <p class="mobile-prices-hint">Нажмите, чтобы узнать подробности</p>
+    </div>
+
+    <section class="inner-hero">
+      <h1 class="page-title">Услуги и цены</h1>
+      <p class="prices-hint">Нажмите, чтобы узнать подробности</p>
+    </section>
+
+    <section class="sec pricing">
+      <div class="tag glass edge-r">Услуги<span class="cap"></span></div>
+      <div class="body">
+        <div class="catalog service-cards" id="serviceCards" aria-label="Услуги"></div>
+        <p class="note service-price-note">*Стоимость может изменяться в зависимости от сложности проекта и индивидуальных пожеланий</p>
+      </div>
+    </section>
+
+    <div class="project-modal service-modal" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle" aria-describedby="serviceModalDescription" tabindex="-1" hidden>
+      <div class="project-modal-panel">
+        <button class="project-modal-close" id="serviceModalClose" type="button" aria-label="Закрыть окно">×</button>
+        <div class="project-modal-info">
+          <h2 id="serviceModalTitle"></h2>
+          <p id="serviceModalDescription"></p>
+          <section class="service-modal-section" id="serviceModalIncludesSection">
+            <h3>Что входит</h3>
+            <ul id="serviceModalIncludes"></ul>
+          </section>
+          <section class="service-modal-section">
+            <h3>Стоимость</h3>
+            <ul id="serviceModalPrices"></ul>
+          </section>
+          <section class="service-modal-section" id="serviceModalConditionsSection" hidden>
+            <h3>Дополнительные условия</h3>
+            <p id="serviceModalConditions"></p>
+          </section>
+          <a class="project-modal-link service-modal-contact" id="serviceModalContact" href="#mobile-contacts">Связаться</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="mobile-brief prices-mobile-brief" id="mobile-contacts" aria-labelledby="prices-brief-title">
+      <h2 id="prices-brief-title">Расскажите<br>о задаче</h2>
+      <div class="mobile-brief-socials">
+        <a class="soc ig" href="https://www.instagram.com/svanovskiy">Instagram<sup>*</sup></a>
+        <a class="soc tg" href="https://t.me/svanovskiy_media">Telegram</a>
+        <a class="soc vk" href="https://vk.ru/svanovskiy">ВК</a>
+      </div>
+      <p class="mobile-brief-note">*Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией и запрещённой в РФ.</p>
+      <footer class="mobile-home-footer">© SVANOVSKIY <span data-year></span> год.</footer>
+    </section>
+
+    <section class="sec contacts" id="contacts">
+      <div class="tag glass edge-r">Контакты<span class="cap"></span></div>
+      <div class="body">
+        <h2>Расскажите<br>о своей задаче</h2>
+        <div class="socials">
+          <a class="soc ig" href="https://www.instagram.com/svanovskiy">Instagram<sup>*</sup></a>
+          <a class="soc tg" href="https://t.me/svanovskiy_media">Telegram</a>
+          <a class="soc vk" href="https://vk.ru/svanovskiy">ВК</a>
+        </div>
+        <p class="note">*Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией и запрещённой в РФ.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© SVANOVSKIY</span><span><span data-year></span> год.</span></footer>
+</div>
+<script src="script.js"></script>
+<script src="prices.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты — svanovskiy</title>
+  <meta name="description" content="Фото- и видеопроекты, репортажи и коммерческие съёмки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Climate+Crisis&family=Geologica:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="inner-page projects-page">
+<div class="page">
+  <div class="strip"></div>
+  <header class="mobile-home-header" aria-label="Шапка сайта">
+    <a class="mobile-home-brand glass" href="index.html" aria-label="Svanovskiy — главная">svanovskiy</a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-home-menu">
+      <span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="mobile-menu-bubbles" aria-hidden="true"></span>
+    </button>
+    <nav class="mobile-home-menu" id="mobile-home-menu" aria-label="Основная навигация" hidden>
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="prices.html">Услуги и цены</a>
+      <a class="mobile-menu-contact" href="#contacts">Контакты <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <header class="top">
+    <a class="logo glass edge-r" href="index.html">svanovskiy<span class="cap"></span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="prices.html">Услуги и цены</a>
+      <a class="nav-cta btn glass" href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="mobile-projects-main">
+      <h1 class="mobile-projects-title">ПРОЕКТЫ</h1>
+      <div class="mobile-project-grid" id="portfolioMobileGrid" aria-label="Портфолио"></div>
+      <a class="mobile-all-work glass" href="prices.html">Смотреть цены и услуги <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <section class="inner-hero">
+      <h1 class="page-title">Проекты</h1>
+    </section>
+
+    <section class="sec">
+      <div class="tag glass edge-r">Все работы<span class="cap"></span></div>
+      <div class="body">
+        <div class="catalog portfolio-grid" id="portfolioGrid" aria-label="Портфолио"></div>
+        <div class="catalog portfolio-mobile">
+          <article class="card">
+            <div class="thumb placeholder-thumb" aria-hidden="true"></div>
+            <div class="card-caption"><h3>Госролик: [название]</h3><p>[Заказчик] · съёмка и монтаж</p></div>
+          </article>
+          <article class="card">
+            <div class="thumb slideshow" data-slideshow>
+              <img class="slide active" src="assets/images/projects/photoshoot/photoshoot-1.jpg" alt="Фотосессия 1">
+              <img class="slide" src="assets/images/projects/photoshoot/photoshoot-2.jpg" alt="Фотосессия 2">
+              <img class="slide" src="assets/images/projects/photoshoot/photoshoot-3.jpg" alt="Фотосессия 3">
+              <img class="slide" src="assets/images/projects/photoshoot/photoshoot-4.jpg" alt="Фотосессия 4">
+            </div>
+            <div class="card-caption"><h3>Фотосессия: [название]</h3><p>[Заказчик или герой] · съёмка и обработка</p></div>
+          </article>
+          <article class="card">
+            <div class="thumb placeholder-thumb" aria-hidden="true"></div>
+            <div class="card-caption"><h3>Репортаж: [мероприятие]</h3><p>[Заказчик] · живая съёмка, быстрый монтаж</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-describedby="projectModalDescription" tabindex="-1" hidden>
+      <div class="project-modal-panel">
+        <button class="project-modal-close" id="projectModalClose" type="button" aria-label="Закрыть окно">×</button>
+        <div class="project-modal-preview" id="projectModalPreview"></div>
+        <div class="project-modal-info">
+          <h2 id="projectModalTitle"></h2>
+          <p id="projectModalDescription"></p>
+          <a class="project-modal-link" id="projectModalLink" target="_blank" rel="noopener noreferrer" hidden>Смотреть работу</a>
+          <button class="project-modal-link" id="projectModalUnavailable" type="button" disabled>Смотреть работу</button>
+          <p class="project-modal-pending" id="projectModalPending">Ссылку и материалы проекта добавим позже.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec contacts mobile-brief projects-brief" id="contacts" aria-labelledby="projects-brief-title">
+      <div class="body">
+        <h2 id="projects-brief-title">Расскажите<br><span class="projects-brief-mobile-wording">о задаче</span><span class="projects-brief-desktop-wording">о своей задаче</span></h2>
+        <div class="socials mobile-brief-socials">
+          <a class="soc ig" href="https://www.instagram.com/svanovskiy">Instagram<sup>*</sup></a>
+          <a class="soc tg" href="https://t.me/svanovskiy_media">Telegram</a>
+          <a class="soc vk" href="https://vk.ru/svanovskiy">ВК</a>
+        </div>
+        <p class="note mobile-brief-note">*Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией и запрещённой в РФ.</p>
+      </div>
+      <footer class="mobile-home-footer">© SVANOVSKIY <span data-year></span> год.</footer>
+    </section>
+  </main>
+
+  <footer><span>© SVANOVSKIY</span><span><span data-year></span> год.</span></footer>
+</div>
+<script src="projects.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

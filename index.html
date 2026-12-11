@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svanovskiy — оператор-монтажёр</title>
+<meta name="description" content="Съёмка, монтаж и фото для людей и проектов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=Climate+Crisis&family=Geologica:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{
+  --bg:#1A1A1D; --light:#D9D9D9; --media:#65859E;
+  --text:#ECEFF3; --muted:#9AA5B4; --ink:#0F1620;
+  --accent:#8EC5E8; --accent-hover:#A8D4EE;
+  --lime:#AED663; --lime-hover:#BFE386;
+  --lm:2.5vw; --sw:6.975vw; --cl:calc(var(--lm) + var(--sw) + var(--section-gap)); --pr:2.5vw; --tagw:26.2vw; --th:2.9vw; --section-gap:2.5vw;
+  --H:clamp(68px,5.6vw,96px);
+
+  --glass-fill-top: .02;
+  --glass-fill-bot: .005;
+  --glass-blur: 4px;
+  --glass-saturate: 125%;
+
+  --paper-opacity: .70;
+  --paper-blend: soft-light;
+  --paper-size: 400px 400px;
+  --paper-svg: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='400'%20height='400'%3E%3Cfilter%20id='p'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.045%200.06'%20numOctaves='4'%20seed='7'%20stitchTiles='stitch'%20result='n'/%3E%3CfeDiffuseLighting%20in='n'%20lighting-color='%239CA0A4'%20surfaceScale='1.6'%3E%3CfeDistantLight%20azimuth='135'%20elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23p)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--H)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:clamp(16px,1.35vw,24px);line-height:1.5}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--paper-svg);background-size:var(--paper-size);background-repeat:repeat;
+  mix-blend-mode:var(--paper-blend);opacity:var(--paper-opacity);
+}
+
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.page{position:relative;z-index:1}
+.strip{position:absolute;top:0;bottom:0;left:var(--lm);width:var(--sw);background:var(--light)}
+
+.glass{
+  position:relative;
+  background:linear-gradient(180deg, rgba(255,255,255,var(--glass-fill-top)), rgba(255,255,255,var(--glass-fill-bot)));
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+  overflow:visible;
+}
+.edge-r{border-radius:0 999px 999px 0}
+.cap{content:'';position:absolute;top:0;bottom:0;right:-.2vw;width:var(--th);background:var(--accent);border-radius:0 999px 999px 0}
+.cap-l{flex:none;width:var(--th);background:var(--lime);border-radius:999px 0 0 999px}
+.edge-l{border-radius:999px 0 0 999px}
+
+/* Шапка */
+.top{position:sticky;top:0;z-index:20;height:var(--H);background:var(--bg);display:flex;align-items:center;justify-content:flex-end;padding-right:var(--pr)}
+.top::before{content:'';position:absolute;left:var(--lm);width:var(--sw);top:0;bottom:0;background:var(--light);z-index:1}
+.top::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:var(--paper-svg);background-size:var(--paper-size);background-repeat:repeat;
+  mix-blend-mode:var(--paper-blend);opacity:var(--paper-opacity)}
+.logo{position:absolute;left:0;top:50%;transform:translateY(-50%);height:var(--th);width:var(--tagw);color:var(--ink);z-index:3;
+  display:flex;align-items:center;padding-left:var(--lm);font-weight:700;font-size:clamp(15px,1.75vw,28px);letter-spacing:-.03em;line-height:1;font-family:'Inter',sans-serif}
+.top nav{position:relative;z-index:3;display:flex;align-items:center;gap:2.2vw;font-weight:700;font-size:clamp(13px,1.05vw,18px);font-family:'Inter',sans-serif}
+
+.top nav a:not(.nav-cta){
+  position:relative;display:flex;align-items:center;height:var(--th);padding:0 .9em;border-radius:999px;
+  transition:background .25s ease, backdrop-filter .25s ease;
+}
+.top nav a:not(.nav-cta):hover,
+.top nav a:not(.nav-cta):focus-visible{
+  background:rgba(255,255,255,.055);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+
+.nav-cta.btn{
+  display:flex;align-items:center;justify-content:center;
+  height:var(--th);width:auto;padding:0 1.3em;border-radius:999px;
+  font-size:clamp(13px,1.05vw,18px);font-weight:700;letter-spacing:-.01em;font-family:'Geologica',sans-serif;
+  color:var(--text);text-shadow:none;
+}
+.nav-cta.btn::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.55);
+  pointer-events:none;opacity:0;transform:scale(1);
+}
+.nav-cta.btn:hover,.nav-cta.btn:focus-visible{
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 18px rgba(255,255,255,.12);
+}
+.nav-cta.btn.clicked::after{animation:btnBoopClick 550ms cubic-bezier(.22,.61,.36,1) 1}
+
+/* Первый экран */
+.hero{position:relative;height:min(51vw,calc(100vh - var(--H)));background:var(--media);overflow:hidden}
+.hero .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--text);opacity:.7;font-size:clamp(14px,1.4vw,24px);font-weight:600}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{display:none}
+.hero-slideshow{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.hero-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-showreel .slide{transform:none!important}
+.hero-showreel .slide.active{animation:heroShowreelZoom 3s linear forwards}
+@keyframes heroShowreelZoom{from{transform:scale(1)}to{transform:scale(1.055)}}
+.hero::after{display:none}
+.hero-in{position:absolute;z-index:2;left:var(--lm);bottom:4.4vw;right:var(--pr)}
+
+h1{
+  font-family:'Climate Crisis',sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+  line-height:1.08;
+  font-size:clamp(30px,4vw,78px);
+}
+.hero .sub{
+  font-size:clamp(16px,1.5vw,26px);
+  margin:1vw 0 2vw;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-weight:200;
+  text-transform:none;
+  letter-spacing:.01em;
+}
+
+.btn{
+  position:relative;
+  border-radius:999px;
+  transition:background .35s ease, -webkit-backdrop-filter .35s ease, backdrop-filter .35s ease, box-shadow .35s ease;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.55);
+  pointer-events:none;opacity:0;transform:scale(1);
+}
+.btn:hover,.btn:focus-visible{
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 18px rgba(255,255,255,.12);
+}
+.btn.clicked::after{animation:btnBoopClick 550ms cubic-bezier(.22,.61,.36,1) 1}
+@keyframes btnBoopClick{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.16)}}
+@media (prefers-reduced-motion: reduce){.btn,.btn:hover,.btn:focus-visible{transition:none}.btn.clicked::after{animation:none!important}}
+
+/* Секции */
+.sec{position:relative;margin-top:var(--section-gap);padding:0 var(--pr) 0 var(--cl)}
+.hero + .sec{margin-top:4.4vw}
+.tag{position:absolute;left:0;top:0;width:var(--tagw);height:var(--th);display:flex;align-items:center;
+  color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;font-size:2.4vw;line-height:1;padding-left:var(--lm);font-family:'Geologica',sans-serif}
+.body{padding-top:calc(var(--th) + var(--section-gap))}
+
+.plate-r{right:0;top:.35vw;position:absolute;height:var(--th);display:flex;align-items:stretch;cursor:pointer}
+.plate-r .plate-body{display:flex;align-items:center;background:var(--light);color:var(--ink);font-weight:700;text-transform:uppercase;
+  letter-spacing:-.03em;font-size:2.4vw;line-height:1;padding:0 var(--pr) 0 1.6vw;
+  transition:padding-left .6s cubic-bezier(.34,1.56,.64,1);font-family:'Geologica',sans-serif}
+.plate-r:hover .plate-body,.plate-r:focus-visible .plate-body{padding-left:calc(1.6vw + 5.5vw)}
+
+.promo-wrap{position:absolute;right:0;top:0;height:var(--th)}
+.promo{height:100%;background:var(--light);color:var(--ink);cursor:pointer;border:none;border-radius:0;
+  display:flex;align-items:center;font-weight:700;font-size:2.4vw;padding:0 1.4em 0 1.3em;gap:.05em;transition:background .2s;font-family:'Geologica',sans-serif}
+.promo .p-word{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;max-width:0;transition:max-width .55s cubic-bezier(.34,1.56,.64,1)}
+.promo:hover .p-word{max-width:2.35ch}
+.promo.open .p-word{max-width:9ch}
+
+.promo-pop{position:absolute;z-index:30;top:calc(100% + 1vw);right:0;width:min(28vw,400px);background:var(--light);color:var(--ink);
+  padding:2vw;font-size:1.05vw;line-height:1.55;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 1.2vw 3vw rgba(0,0,0,.35);font-family:'Inter',sans-serif}
+.promo-pop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.promo-pop b{font-size:1.3em}
+.promo-pop s{color:#6A7280;text-decoration-thickness:1px}
+.promo-pop .close{position:absolute;top:.6em;right:.8em;background:none;border:none;color:var(--ink);font-size:1.3em;cursor:pointer;line-height:1}
+
+/* Проекты */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--media);display:grid;place-items:center;overflow:hidden}
+.thumb.placeholder-thumb{background:radial-gradient(ellipse at 72% 24%,rgba(142,197,232,.55),transparent 42%),linear-gradient(135deg,#26394B,#65859E 54%,#202E3A)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(10,14,20,.48));pointer-events:none}
+.play{position:relative;z-index:1;width:3.6vw;height:3.6vw;min-width:44px;min-height:44px;border-radius:50%;background:rgba(236,239,243,.92);transition:transform .15s}
+.play::after{content:'';position:absolute;left:38%;top:30%;border-left:.9vw solid var(--ink);border-top:.55vw solid transparent;border-bottom:.55vw solid transparent}
+.card{position:relative;display:block;text-align:left;overflow:hidden}
+.card:hover .thumb img:not(.slide),.card:focus-visible .thumb img:not(.slide){transform:scale(1.035)}
+.card .thumb img{transition:transform .5s ease}
+.card-caption{position:absolute;z-index:2;left:1vw;right:1vw;bottom:1vw;padding:.9vw 1.1vw;border:1px solid rgba(255,255,255,.28);border-radius:1vw;
+  background:rgba(24,28,34,.48);-webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 .6vw 1.5vw rgba(0,0,0,.15)}
+.card h3{font-size:clamp(16px,1.45vw,26px);font-weight:700;line-height:1.2;font-family:'Inter',sans-serif}
+.card p{margin-top:.25em;font-size:clamp(13px,1vw,17px);line-height:1.35;color:rgba(255,255,255,.8);font-family:'Inter',sans-serif}
+
+/* Услуги */
+.tag.wide{width:calc(var(--tagw) * 2);background:var(--light);border-radius:0}
+.svc{display:grid;grid-template-columns:1fr auto;gap:2vw;align-items:center;margin:0 -1.6vw;padding:1.5vw 1.6vw;
+  border-top:1px solid rgba(236,239,243,.16);transition:background .18s,color .18s;font-family:'Inter',sans-serif}
+.svc:last-child{border-bottom:1px solid rgba(236,239,243,.16)}
+.svc h3{font-size:clamp(18px,1.7vw,30px);font-weight:700;line-height:1.25;font-family:'Inter',sans-serif}
+.svc p{color:var(--muted);font-size:clamp(14px,1.1vw,19px);margin-top:.3em;max-width:56ch;transition:color .18s;font-family:'Inter',sans-serif}
+.svc .from{font-weight:700;font-size:clamp(15px,1.3vw,22px);white-space:nowrap}
+.svc .from s{color:#6A7280;font-weight:400;font-size:.82em;margin-right:.35em;text-decoration-thickness:1px}
+.svc:hover,.svc:focus-visible,.svc:active{background:var(--light);color:var(--ink)}
+.svc:hover p,.svc:focus-visible p,.svc:active p{color:#46505C}
+.svc:hover .from s,.svc:focus-visible .from s,.svc:active .from s{color:#4A525E}
+
+/* Обо мне */
+.about-sec .body{padding-top:0;display:grid;grid-template-columns:1fr 27.9vw;gap:4vw;align-items:stretch}
+.about-text{padding-top:calc(var(--th) + var(--section-gap))}
+.about-text p:last-child{margin-bottom:0}
+.about-text p{max-width:38em;margin-bottom:1em;font-size:clamp(16px,1.35vw,24px);font-weight:400;line-height:1.55;text-align:justify;text-justify:inter-word;font-family:'Geologica',sans-serif}
+.photo-wrap{display:flex;padding-top:calc(var(--th) + var(--section-gap) + .275em)}
+.photo-box{position:relative;flex:1;display:flex;min-height:18vw}
+.photo-box::after{content:'';position:absolute;z-index:0;right:calc(-1 * var(--pr));top:26%;height:56%;width:60%;background:var(--light)}
+.photo{position:relative;z-index:1;flex:1;background:var(--media);display:grid;place-items:center;color:var(--ink);font-weight:700;text-align:center;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Отзывы */
+.review{position:relative;background:var(--light);color:var(--ink);padding:3.4vw 4vw;overflow:hidden;min-height:11vw;border-radius:0}
+.review-inner{transition:transform .45s ease, opacity .45s ease}
+.review-inner.out{transform:translateX(-2.2vw);opacity:0}
+.review-inner.in{transform:translateX(2.2vw);opacity:0}
+.review blockquote{font-size:clamp(18px,1.9vw,34px);font-weight:700;line-height:1.35;max-width:36em;font-family:'Inter',sans-serif}
+.review cite{display:block;margin-top:1.4vw;font-style:normal;font-weight:700;font-size:clamp(14px,1.1vw,19px);font-family:'Inter',sans-serif}
+.review cite span{font-weight:400;color:#46505C}
+.review-dots{display:flex;gap:.6vw;margin-top:1.8vw}
+.review-dots button{width:.7vw;height:.7vw;min-width:8px;min-height:8px;border-radius:50%;border:none;background:#B9BEC4;cursor:pointer;padding:0}
+.review-dots button.active{background:var(--ink)}
+
+/* Контакты */
+.contacts h2{
+  font-family:'Climate Crisis',sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+  line-height:1.08;
+  font-size:clamp(30px,4vw,78px);
+}
+.socials{display:flex;flex-wrap:wrap;gap:1.2vw;margin-top:2.4vw}
+.soc{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:calc(clamp(16px,1.9vw,34px) * 2.1);
+  padding:0 1.6em;
+  color:#fff;
+  font-weight:200;
+  font-size:clamp(16px,1.6vw,28px);
+  border-radius:999px;
+  transition:filter .18s,transform .18s;
+  font-family:'Inter',sans-serif;
+}
+.soc:hover{filter:brightness(1.1);transform:scale(1.06)}
+.soc sup{font-size:.7em;margin-left:.1em;line-height:0}
+.soc.tg{background:#229ED9}
+.soc.vk{background:#0077FF}
+.soc.ig{background:linear-gradient(45deg,#F9A825 0%,#EE2A7B 45%,#6228D7 100%)}
+.note{margin-top:1.6vw;max-width:46em;color:var(--muted);font-size:clamp(12px,.95vw,16px);font-family:'Inter',sans-serif}
+
+footer{display:flex;justify-content:space-between;padding:var(--section-gap) var(--pr) 3vw var(--cl);color:var(--muted);letter-spacing:.04em;font-size:clamp(13px,1.1vw,19px);font-family:'Inter',sans-serif}
+
+@media(max-width:767px){
+  :root{--section-gap:14px}
+  .sec{margin-top:var(--section-gap);padding:0 18px  }
+
+  .hero + .sec{margin-top:44px}
+  .tag{position:relative;top:auto;left:auto;width:auto;height:36px;font-size:16px;padding-left:18px}
+  .body{padding-top:var(--section-gap)}
+  .cards{grid-template-columns:1fr;gap:14px}
+  .card-caption{left:10px;right:10px;bottom:10px;padding:10px 12px;border-radius:12px}
+  .card h3{font-size:18px}
+  .card p{font-size:14px}
+  footer{padding-top:var(--section-gap)}
+  .about-sec .body{grid-template-columns:1fr;padding-top:var(--section-gap)}
+  .about-text,.photo-wrap{padding-top:0}
+}
+
+@media(min-width:768px){
+  .hero + .sec{margin-top:2.5vw}
+  .contacts .body{padding-top:calc(var(--th) + var(--section-gap))}
+  .hero-cta.glass{
+    border:.5px solid rgba(255,255,255,.16);
+    background:linear-gradient(145deg,rgba(255,255,255,.03),rgba(255,255,255,.008) 42%,rgba(255,255,255,.018));
+    -webkit-backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .6vw 1.5vw rgba(0,0,0,.12);
+    transition:background 1s cubic-bezier(.16,1,.3,1),box-shadow 1s cubic-bezier(.16,1,.3,1),border-color 1s cubic-bezier(.16,1,.3,1)
+  }
+  .hero-cta.glass .glass-hover-layer,.home-projects .card-caption .glass-hover-layer{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    border-radius:inherit;
+    pointer-events:none;
+    opacity:0;
+    -webkit-backdrop-filter:blur(4px) saturate(165%) contrast(108%);
+    backdrop-filter:blur(4px) saturate(165%) contrast(108%);
+    transition:opacity 1.25s cubic-bezier(.16,1,.3,1)
+  }
+  .hero-cta.glass:hover .glass-hover-layer,.hero-cta.glass:focus-visible .glass-hover-layer,
+  .home-projects .card:hover .glass-hover-layer,.home-projects .card:focus-visible .glass-hover-layer{opacity:.59}
+  .hero-cta.glass::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:1;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 30%,transparent 72%,rgba(255,255,255,.06));
+    opacity:.55
+  }
+  .hero-cta.glass:hover,.hero-cta.glass:focus-visible{
+    border-color:rgba(255,255,255,.2);
+    background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.018) 42%,rgba(255,255,255,.035));
+    -webkit-backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 .6vw 1.5vw rgba(0,0,0,.16)
+  }
+  .home-projects .cards{gap:.5vw}
+  .home-projects .card-caption{
+    position:absolute;
+    left:1.4vw;
+    right:1.4vw;
+    bottom:1.4vw;
+    border:.5px solid rgba(255,255,255,.16);
+    padding:.72vw .88vw;
+    background:linear-gradient(145deg,rgba(255,255,255,.03),rgba(255,255,255,.008) 42%,rgba(255,255,255,.018));
+    overflow:hidden;
+    -webkit-backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 .6vw 1.5vw rgba(0,0,0,.12);
+    transition:background 1s cubic-bezier(.16,1,.3,1),box-shadow 1s cubic-bezier(.16,1,.3,1),border-color 1s cubic-bezier(.16,1,.3,1)
+  }
+  .home-projects .card:hover .card-caption,.home-projects .card:focus-visible .card-caption{
+    border-color:rgba(255,255,255,.2);
+    background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.018) 42%,rgba(255,255,255,.035));
+    -webkit-backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    backdrop-filter:blur(1.5px) saturate(180%) contrast(108%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 .6vw 1.5vw rgba(0,0,0,.16)
+  }
+  .home-projects .card-caption::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:1;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 30%,transparent 72%,rgba(255,255,255,.06));
+    opacity:.55
+  }
+  .hero-cta.glass .glass-label{position:relative;z-index:2}
+  .home-projects .card-caption h3,.home-projects .card-caption p{position:relative;z-index:2}
+  .home-projects .card h3{font-size:clamp(13px,1.16vw,21px)}
+  .home-projects .card p{font-size:clamp(10px,.8vw,14px)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="strip"></div>
+
+  <header class="mobile-home-header" aria-label="Шапка сайта">
+    <a class="mobile-home-brand glass" href="index.html" aria-label="Svanovskiy — главная">svanovskiy</a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-home-menu">
+      <span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="mobile-menu-bubbles" aria-hidden="true"></span>
+    </button>
+    <nav class="mobile-home-menu" id="mobile-home-menu" aria-label="Основная навигация" hidden>
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="prices.html">Услуги и цены</a>
+      <a class="mobile-menu-contact" href="#mobile-home-brief">Контакты <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <div class="mobile-home-main">
+    <section class="mobile-reel" aria-label="Фото и видео со съёмок">
+      <div class="mobile-reel-slideshow slideshow hero-showreel" data-slideshow aria-label="Шоурил: фото- и видеосъёмка">
+        <img class="slide active" src="assets/images/projects/hockey/hockey-preview.jpg" alt="Хоккейный матч">
+        <img class="slide" src="assets/images/projects/dobrocentr/2026-12-11_01.56.09_1173624e.webp" alt="Молодёжный центр Калинский">
+        <img class="slide" src="assets/images/projects/birthday-photoshoot/IMG_6041_d217bd59.webp" alt="Съёмка дня рождения">
+        <img class="slide" src="assets/images/projects/goose-goose/IMG_6529_23658d56.webp" alt="Ресторан Goose Goose">
+        <img class="slide" src="assets/images/projects/birthday-photoshoot/IMG_6328_31bc455c.webp" alt="Съёмка праздника">
+      </div>
+    </section>
+
+    <section class="mobile-intro" id="mobile-home-about" aria-labelledby="mobile-home-title">
+      <h1 id="mobile-home-title">Я Сергей Иванов</h1>
+      <p>Фотограф и видеограф из Санкт-Петербурга. Более 4 лет в профессии.</p>
+    </section>
+
+    <div class="mobile-duo" aria-label="Фотографии Сергея и его работ">
+      <figure class="mobile-duo-photo slideshow personal-slideshow" data-slideshow>
+        <img class="slide active" src="assets/images/about/IMG_2397_1dda2523.webp" alt="Сергей Иванов" loading="lazy">
+        <img class="slide" src="assets/images/about/IMG_7418_20dcd4f2.webp" alt="Сергей Иванов" loading="lazy">
+        <img class="slide" src="assets/images/about/IMG_7759_be8d1e22.webp" alt="Сергей Иванов" loading="lazy">
+        <img class="slide" src="assets/images/about/IMG_9649_a110f417.webp" alt="Сергей Иванов" loading="lazy">
+        <img class="slide" src="assets/images/about/image_092db04e.webp" alt="Сергей Иванов" loading="lazy">
+      </figure>
+      <figure class="mobile-duo-photo">
+        <div class="mobile-duo-photo personal-slideshow personal-slideshow--second" data-slideshow>
+          <img class="slide" src="assets/images/about/IMG_7418_20dcd4f2.webp" alt="Сергей Иванов" loading="lazy">
+          <img class="slide" src="assets/images/about/IMG_7759_be8d1e22.webp" alt="Сергей Иванов" loading="lazy">
+          <img class="slide" src="assets/images/about/IMG_9649_a110f417.webp" alt="Сергей Иванов" loading="lazy">
+          <img class="slide" src="assets/images/about/IMG_2397_1dda2523.webp" alt="Сергей Иванов" loading="lazy">
+          <img class="slide" src="assets/images/about/image_092db04e.webp" alt="Сергей Иванов" loading="lazy">
+        </div>
+      </figure>
+    </div>
+
+    <p class="mobile-about-copy">Снимаю события, репортажи, портреты и коммерческий контент. Сопровождаю проект от подготовки до готового результата.</p>
+
+    <section class="mobile-works" id="mobile-home-works" aria-labelledby="mobile-works-title">
+      <h2 id="mobile-works-title">Избранные работы</h2>
+      <div class="mobile-work-grid">
+        <div class="mobile-work-card" aria-label="Свадебная фотосессия">
+          <img src="assets/images/projects/wedding-photography/IMG_4362_3c30fc8f.webp" alt="Свадебная фотосессия" loading="lazy">
+        </div>
+        <div class="mobile-work-card" aria-label="Фотосессия ресторана">
+          <img src="assets/images/projects/goose-goose/IMG_6529_23658d56.webp" alt="Ресторан Goose Goose" loading="lazy">
+        </div>
+        <div class="mobile-work-card mobile-work-card-wide" aria-label="Фотосессия дня рождения">
+          <img src="assets/images/projects/birthday-photoshoot/IMG_6189_f9c87809.webp" alt="День рождения за столом" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <a class="mobile-all-work glass" href="projects.html">Смотреть все работы <span aria-hidden="true">↗</span></a>
+
+    <section class="mobile-brief" id="mobile-home-brief" aria-labelledby="mobile-brief-title">
+      <h2 id="mobile-brief-title">Расскажите<br>о задаче</h2>
+      <div class="mobile-brief-socials">
+        <a class="soc ig" href="https://www.instagram.com/svanovskiy">Instagram<sup>*</sup></a>
+        <a class="soc tg" href="https://t.me/svanovskiy_media">Telegram</a>
+        <a class="soc vk" href="https://vk.ru/svanovskiy">ВК</a>
+      </div>
+      <p class="mobile-brief-note">*Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией и запрещённой в РФ.</p>
+      <footer class="mobile-home-footer">© SVANOVSKIY <span data-year></span> год.</footer>
+    </section>
+
+  </div>
+
+  <header class="top">
+    <a class="logo glass edge-r" href="#">svanovskiy<span class="cap"></span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="prices.html">Услуги и цены</a>
+      <a class="nav-cta btn glass" href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="hero-slideshow slideshow hero-showreel" data-slideshow aria-label="Шоурил: фото- и видеосъёмка">
+      <img class="slide active" src="assets/images/projects/hockey/hockey-preview.jpg" alt="Хоккейный матч">
+      <img class="slide" src="assets/images/projects/dobrocentr/2026-12-11_01.56.09_1173624e.webp" alt="Молодёжный центр Калинский">
+      <img class="slide" src="assets/images/projects/birthday-photoshoot/IMG_6041_d217bd59.webp" alt="Съёмка дня рождения">
+      <img class="slide" src="assets/images/projects/goose-goose/IMG_6529_23658d56.webp" alt="Ресторан Goose Goose">
+      <img class="slide" src="assets/images/projects/birthday-photoshoot/IMG_6328_31bc455c.webp" alt="Съёмка праздника">
+    </div>
+    <div class="hero-in">
+      <h1>Снимаю. Монтирую.<br>Фотографирую.</h1>
+      <a class="hero-cta btn glass" href="#contacts"><span class="glass-hover-layer" aria-hidden="true"></span><span class="glass-label">Написать</span></a>
+    </div>
+  </section>
+
+  <!-- ПРОЕКТЫ -->
+  <section class="sec home-projects">
+    <div class="tag glass edge-r">Проекты<span class="cap"></span></div>
+    <a class="plate-r" href="projects.html"><span class="cap-l" aria-hidden="true"></span><span class="plate-body">Смотреть все работы</span></a>
+    <div class="body">
+      <div class="cards">
+        <a class="card" href="projects.html">
+          <div class="thumb"><img src="assets/images/projects/hockey/hockey-preview.jpg" alt="Хоккейный матч в Колпинском районе"></div>
+          <div class="card-caption"><span class="glass-hover-layer" aria-hidden="true"></span><h3>Видеоролик: Хоккейный матч</h3><p>Съёмка и монтаж · 2026 год</p></div>
+        </a>
+        <a class="card" href="projects.html">
+          <div class="thumb slideshow" data-slideshow>
+            <img class="slide active" src="assets/images/projects/photoshoot/photoshoot-1.jpg" alt="Фотосессия 1">
+            <img class="slide" src="assets/images/projects/photoshoot/photoshoot-2.jpg" alt="Фотосессия 2">
+            <img class="slide" src="assets/images/projects/photoshoot/photoshoot-3.jpg" alt="Фотосессия 3">
+            <img class="slide" src="assets/images/projects/photoshoot/photoshoot-4.jpg" alt="Фотосессия 4">
+          </div>
+          <div class="card-caption"><span class="glass-hover-layer" aria-hidden="true"></span><h3>Фотосессия: [название]</h3><p>[Заказчик или герой] · съёмка и обработка</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="sec">
+    <div class="tag wide edge-r">Услуги и цены</div>
+    <div class="promo-wrap">
+      <button class="promo edge-l" id="promoBtn" aria-haspopup="dialog" aria-expanded="false">
+        <span>%</span><span class="p-word">СКИДКА</span>
+      </button>
+      <div class="promo-pop" id="promoPop" role="dialog" aria-label="Акция">
+        <button class="close" id="promoClose" aria-label="Закрыть">×</button>
+        <b>−15%</b> на фотосессию вдвоём<br><br>
+        Приходите вместе!<br>
+        <b>3 400₽/час</b> вместо <s>4 000₽/час</s>
+      </div>
+    </div>
+    <div class="body">
+      <a class="svc" href="prices.html#event">
+        <div><h3>Видеосъёмка</h3><p>От деловых форумов до дней рождения</p></div>
+        <div class="from"><s>от 6 000₽</s> от 5 000₽/час</div>
+      </a>
+      <a class="svc" href="prices.html#photo">
+        <div><h3>Фотосъёмка</h3><p>Вы получаете от 40 обработанных фотографий</p></div>
+        <div class="from">от 4 000₽/час</div>
+      </a>
+      <a class="svc" href="prices.html#social">
+        <div><h3>Контент для соцсетей</h3><p>Съёмка и монтаж коротких роликов</p></div>
+        <div class="from">от 2 500₽/шт</div>
+      </a>
+      <a class="svc" href="prices.html#brand">
+        <div><h3>SMM-сопровождение</h3><p>Не ищите разных специалистов — берите меня!<br>Съёмка, монтаж, обработка фото и ведение соцсетей</p></div>
+        <div class="from"><s>от 65 000₽</s> от 53 000₽/мес</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ОБО МНЕ -->
+  <section class="sec about-sec">
+    <div class="tag glass edge-r">Обо мне<span class="cap"></span></div>
+    <div class="body">
+      <div class="about-text">
+        <p>Я Сергей Иванов. Более 4 лет занимаюсь фото- и видеосъёмкой в Санкт-Петербурге. За это время снимал городские события, репортажи, портреты, коммерческие проекты и многое другое</p>
+        <p>Считаю, что хороший результат зависит не только от техники, но и от умения почувствовать атмосферу, увидеть детали, а также найти общий язык с людьми</p>
+      </div>
+      <div class="photo-wrap">
+        <div class="photo-box">
+          <div class="photo"><span>Здесь моё фото</span><img src="assets/me.jpg" alt="Фото: svanovskiy с камерой" onerror="this.remove()"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="sec">
+    <div class="tag wide edge-r">Отзывы</div>
+    <div class="body">
+      <div class="review">
+        <div class="review-inner" id="reviewInner">
+          <blockquote id="reviewText">«[Отзыв: 2–3 предложения о том, как проходила работа и что понравилось.]»</blockquote>
+          <cite id="reviewCite">Христина <span>· [чем занимается]</span></cite>
+        </div>
+        <div class="review-dots" id="reviewDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="sec contacts" id="contacts">
+    <div class="tag glass edge-r">Контакты<span class="cap"></span></div>
+    <div class="body">
+      <h2>Расскажите<br>о своей задаче</h2>
+      <div class="socials">
+        <a class="soc ig" href="https://www.instagram.com/svanovskiy">Instagram<sup>*</sup></a>
+        <a class="soc tg" href="https://t.me/svanovskiy_media">Telegram</a>
+        <a class="soc vk" href="https://vk.ru/svanovskiy">ВК</a>
+      </div>
+      <p class="note">*Instagram принадлежит компании Meta Platforms Inc., признанной экстремистской организацией и запрещённой в РФ.</p>
+    </div>
+  </section>
+
+  <footer><span>© SVANOVSKIY</span><span><span data-year></span> год.</span></footer>
+</div>
+
+<script src="script.js?v=20261208-live-glass"></script>
+</body>
+</html>
